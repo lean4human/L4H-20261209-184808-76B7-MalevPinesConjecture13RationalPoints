@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-184808-76B7-MalevPinesConjecture13RationalPoints",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F$ be an arbitrary field, and let $M_F$ be the four-dimensional rock-paper-scissors algebra with unit over $F$. Is it true that for every homogeneous nonassociative polynomial $p$ in one variable with coefficients in $F$ and nonzero sum of coefficients, the set $\\{p(x):x\\in M_F\\}$ is Zariski dense in $M_F$? Here $M_F\\simeq F^4$ has the topology whose closed sets are common zero sets of families of polynomials in four coordinates over $F$.",
+          "title": "Malev–Pines Conjecture 13 on rational-point Zariski density",
+          "value": "The conjecture asks whether a nonzero coefficient sum forces the values of a bracketed polynomial to avoid containment in a proper algebraic subset of the rational-point space."
+        },
+        "zh": {
+          "statement": "设 $F$ 为任意域，$M_F$ 为 $F$ 上带单位元的四维石头剪刀布代数。对每个系数在 $F$ 中且系数和非零的一元齐次非结合多项式 $p$，值集 $\\{p(x):x\\in M_F\\}$ 是否在 $M_F$ 中 Zariski 稠密？这里将 $M_F$ 视为 $F^4$，闭集由 $F$ 上的四元坐标多项式族的公共零点集给出。",
+          "title": "Malev–Pines 猜想 13 的有理点 Zariski 稠密性",
+          "value": "该猜想问非零系数和是否足以保证带括号的多项式的值集无法被有理点空间中的真代数子集包含。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sergey Malev",
+          "Coby Pines"
+        ],
+        "locator": "Conjecture 13, §7, p. 9. The paragraph from p. 9 to p. 10 identifies the ambient algebra M.",
+        "path": "README.md",
+        "prior_credit": "Sergey Malev and Coby Pines formulated Conjecture 13 in the 2020 preprint. TrureTuring formalized a refutation of the rational-point reading over the coefficient field using the degree-two monomial over the field with seven elements.",
+        "revision": "93cf691084faad9c25207fbdcfb6d9c993848892",
+        "sha256": "595a4463f8a56cec8ba9d871906d94ed75aa671e25e99711418d4de4e69773e0"
+      },
+      "state": "preparing",
+      "target_digest": "4eb0fb07cb4ea8e3133251ea20ed795e77442133c7524fc90c16ece4a1a60d46"
+    }
+  }
 }
