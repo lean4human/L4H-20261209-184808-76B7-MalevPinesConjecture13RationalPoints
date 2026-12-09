@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite fields are explicitly admitted, and the hypotheses impose no characteristic or root-of-unity condition.",
+      "clause": "arbitrary-coefficient-field",
+      "conclusion": "The universal proposition asks for density over each chosen field when the two polynomial hypotheses hold.",
+      "definitions": "Field F supplies the coefficient operations and Points F uses four coordinates in that same field.",
+      "dependencies": "The arbitrary field is specified in §2 pp. 2–3 and represented by the Mathlib field class.",
+      "hypotheses": "The sole field-class hypothesis is Field F, which admits every field characteristic and finite fields.",
+      "nonvacuity": "For any chosen field the one-term polynomial with coefficient one and degree one satisfies the premises.",
+      "quantifiers": "The universal field binder precedes all choices of polynomial data and degree.",
+      "scope_and_credit": "The ambient field and algebra come from Malev and Pines. The universal quantifier belongs to the rational-point reading of their preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The table uses only structure constants zero and one, so the same coordinate formulas apply in small and positive characteristics.",
+      "clause": "unital-rps-algebra",
+      "conclusion": "The coordinate product preserves the unit, each basis idempotent and all three mixed products, giving precisely the stated algebra.",
+      "definitions": "The coordinate order is unit, paper, rock, scissors. The symmetric cross terms place PR in the paper coordinate, PS in the scissors coordinate, and RS in the rock coordinate.",
+      "dependencies": "Section 2 pp. 2–3 gives the unit, basis, idempotence and mixed products, in particular RP = P and SR = R with commutativity.",
+      "hypotheses": "The field operations supply bilinear extension of the basis table. The multiplication of the algebra is defined by that table.",
+      "nonvacuity": "The four standard coordinate vectors form the stated basis over each field and instantiate every entry of the multiplication table.",
+      "quantifiers": "For each field, the product acts on every pair of four-coordinate vectors.",
+      "scope_and_credit": "This is Malev and Pines' unital algebra M. Their scalar-part-zero subalgebra in §6 has a different domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Swapping children in a bracket preserves values by commutativity. Distinct bracketings may give different values and their trees are preserved.",
+      "clause": "bracketed-unary-evaluation",
+      "conclusion": "The evaluation function is the paper's unary nonassociative polynomial function on M.",
+      "definitions": "Monomial.var evaluates to x. Monomial.mul multiplies its recursively evaluated children and evaluate sums their scalar-weighted values.",
+      "dependencies": "Section 2 p. 3 defines bracketed evaluation. Section 7 p. 9 explicitly compares distinct fourth-degree unary bracketings.",
+      "hypotheses": "All coefficients lie in the same field as the input point. A common degree and nonzero total coefficient sum are imposed by the target.",
+      "nonvacuity": "Singleton families represent a monomial of any positive degree, including the variable and the bracketed square.",
+      "quantifiers": "A finite index set selects the terms of each polynomial. Every evaluation chooses a single point x for all leaves of all trees.",
+      "scope_and_credit": "Malev and Pines study bracketed polynomials. The finite-family expression represents the same data by summing coefficients of repeated or commutatively equivalent terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The binary-tree grammar has only positive degrees. The coefficient-sum hypothesis rules out the empty family even when the degree test is vacuous.",
+      "clause": "homogeneous-degree",
+      "conclusion": "The degree condition supplies exactly the common occurrence count needed by the density implication.",
+      "definitions": "Recursive degree assigns one to a variable and adds the two children's degrees at a multiplication node.",
+      "dependencies": "The homogeneous restriction is in Conjecture 13 itself. The recursive degree implements the variable occurrence count of unary monomials.",
+      "hypotheses": "Each selected monomial must have degree d. A homogeneous supported polynomial admits this representation by listing only its support.",
+      "nonvacuity": "A variable with coefficient one satisfies degree one, and the registered square has degree two with coefficient one.",
+      "quantifiers": "A single universally chosen natural number d is shared by all terms indexed by the selected finite set.",
+      "scope_and_credit": "The frozen reading uses the paper's positive-degree examples as its convention. The excerpt of Conjecture 13 leaves the degree-zero convention implicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty family or a sum that cancels in the current field fails this hypothesis.",
+      "clause": "nonzero-coefficient-sum",
+      "conclusion": "The density obligation is triggered only after the common-degree condition and the nonzero coefficient-sum condition hold.",
+      "definitions": "Finset.sum c is the sum of all coefficients indexed by s. Combining duplicates preserves this sum by finite additivity.",
+      "dependencies": "The nonzero-sum hypothesis is explicit in §7 p. 9. The finite-family sum specializes to the upstream support sum.",
+      "hypotheses": "The required condition is that the coefficient sum differs from zero in F. Individual coefficients may vanish or cancel.",
+      "nonvacuity": "A singleton family with coefficient one gives a nonzero sum in every field.",
+      "quantifiers": "The nonzero test applies to each selected finite polynomial family after quantifying its terms, field coefficients and degree.",
+      "scope_and_credit": "The original premise is due to Malev and Pines. The independently credited upstream counterexample satisfies it with coefficient one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same construction applies over finite fields, where individual rational points are cut out by coordinate equations.",
+      "clause": "rational-zariski-topology",
+      "conclusion": "A rational point lies in the pullback of a spectrum zero locus exactly when every polynomial in that family vanishes at the point.",
+      "definitions": "The point-to-spectrum map uses the prime kernel of evaluation at an F-valued point. The induced topology pulls back prime-spectrum closed sets to the point set.",
+      "dependencies": "The definitions use Mathlib's multivariate evaluation and prime-spectrum topology. Upstream lines 123–150 record the same topology and its zero-set characterization.",
+      "hypotheses": "Coordinate evaluation is a ring homomorphism to the field F, so its kernel is prime.",
+      "nonvacuity": "The empty polynomial family cuts out the whole point space, and a nonzero constant polynomial cuts out the empty set.",
+      "quantifiers": "The topology is defined for every field F. A closed set is determined by some family of polynomials in the four coordinates.",
+      "scope_and_credit": "The concrete topology is the frozen rational-point interpretation of Malev and Pines' reference to Zariski density. The source dossier records the remaining authorial ambiguity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion allows a proper dense subset when the topology permits it. An image contained in a proper closed set fails density.",
+      "clause": "dense-image-conclusion",
+      "conclusion": "The registered proposition asserts density. The separate wishpool_disproof declaration has type equal to its negation.",
+      "definitions": "Set.range of evaluate is the displayed image set. Dense uses the induced rational Zariski topology on those points.",
+      "dependencies": "Section 2 p. 3 defines the image by evaluation. Section 7 p. 10 explicitly names M as the space in which the diagonal image should be dense.",
+      "hypotheses": "The range assertion depends jointly on unary homogeneity and the nonzero coefficient sum.",
+      "nonvacuity": "The polynomial p(x) = x attains the whole ambient space. Upstream result refutes the universal conclusion with its admissible square.",
+      "quantifiers": "For each admissible polynomial the range includes exactly the values obtained as x runs through all points of M over the chosen F.",
+      "scope_and_credit": "Malev and Pines are credited for the conjecture. The registered TrureTuring result and its separate Lean bridge concern the arbitrary-field rational-point formulation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9abf52f3c7fb42d3ca66fe858278348bc8185374fb6950e9406e0d7e51f423e8",
+  "repository": "lean4human/L4H-20261209-184808-76B7-MalevPinesConjecture13RationalPoints",
+  "reviewer_operation": "site-review-uFg4DQkQLh42-3HIShJw36U4atEmsvAkidlv-giSO9U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README covers the complete positive-degree rational-point reading of Conjecture 13 in arXiv:2006.04517v1. Section 2 pp. 2–3 fixes the arbitrary coefficient field, the unital rock-paper-scissors multiplication and bracketed polynomial evaluation. Section 7 p. 9 fixes one variable, homogeneity and the nonzero coefficient sum. Its p. 10 deduction fixes M as the ambient space. The frozen common-zero-set topology agrees with the induced topology on F-points in Lean. Every premise and the positive density conclusion are accounted for, with the separate TrureTuring refutation credited to the pinned declaration.",
+  "source_digest": "595a4463f8a56cec8ba9d871906d94ed75aa671e25e99711418d4de4e69773e0",
+  "target_id": "proposition"
+}
