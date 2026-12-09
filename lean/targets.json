@@ -24,6 +24,30 @@
           "value": "该猜想问非零系数和是否足以保证带括号的多项式的值集无法被有理点空间中的真代数子集包含。"
         }
       },
+      "review": {
+        "boundary_cases": "Every tree has a variable leaf. At d = 0 there is no nonempty homogeneous family, and the empty family has coefficient sum zero. The formalization therefore uses positive-degree polynomials, as in §7's examples. Zero listed coefficients and repeated trees are allowed without changing the represented polynomial. The characteristic or root-of-unity restrictions of the good basis in §6 and the root-closure premise of Conjecture 14 belong to those separate statements.",
+        "correspondence": {
+          "conclusion": "The range of evaluation on Fin 4 → F is dense in the topology induced by the map that sends a point to the kernel of its coordinate evaluation.",
+          "correspondence": "The basis multiplication has the same structure constants in the displayed order. Binary trees record the paper's brackets. Collecting repeated terms or identifying child swaps preserves degree, coefficient sum, and evaluation. The pullback of a spectrum zero locus is the common zero set of its coordinate polynomials over F.",
+          "definitions": "Section 2, pp. 2–3, defines M over an arbitrary field by bilinear extension of the unital idempotent rock-paper-scissors table. It defines the image by evaluation on the algebra. The frozen manuscript specifies common coordinate zero sets for the rational-point topology.",
+          "hypotheses": "The target quantifies over an arbitrary field F and a finite family of bracketed unary terms with coefficients in F. Every selected term has the same natural-number degree d and their coefficient sum is nonzero.",
+          "reviewer": "site-review-uFg4DQkQLh42-3HIShJw36U4atEmsvAkidlv-giSO9U",
+          "scope": "This is the coefficient-field rational-point reading with positive-degree monomials. Section 7 discusses the two-element field, and §2 defines evaluation on M over F. The frozen formulation fixes that reading. The source dossier records that authorial intent about infinite-field or geometric conventions remains unresolved.",
+          "source_statement": "ArXiv:2006.04517v1 §7 p. 9, Conjecture 13, asks for a Zariski-dense image for any homogeneous polynomial in one variable with nonzero coefficient sum. The following deduction on p. 10 names M as the ambient algebra."
+        },
+        "dependencies": "The manuscript's algebra and unary evaluation come from the cited paper and the topology is the standard rational common-zero-set topology. Target.lean uses only Mathlib imports. The pinned TrureTuring result is used in the separate Solution.lean file.",
+        "domains": "The coefficient domain is any Lean field F : Type, including finite fields. Arguments and values are in the same copy of M over F with basis (1,P,R,S). The finite index set records terms and is independent of the field and of the common degree.",
+        "evidence": {
+          "audit_sha256": "e4dd52a95c58c281976c7862ae21f860251e1d753274de80f8c75c3e172780d2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9abf52f3c7fb42d3ca66fe858278348bc8185374fb6950e9406e0d7e51f423e8"
+        },
+        "nonvacuity": "The one-term polynomial p(x) = x with coefficient one meets both hypotheses over every field. Section 4 gives it as an example with image M. The registered upstream witness has degree two and coefficient one over the field with seven elements.",
+        "preparer": "site-publication-93cf691084faad9c25207fbdcfb6d9c993848892",
+        "reviewer": "site-review-uFg4DQkQLh42-3HIShJw36U4atEmsvAkidlv-giSO9U",
+        "source_sha256": "595a4463f8a56cec8ba9d871906d94ed75aa671e25e99711418d4de4e69773e0",
+        "target_digest": "4eb0fb07cb4ea8e3133251ea20ed795e77442133c7524fc90c16ece4a1a60d46"
+      },
       "source": {
         "authors": [
           "Sergey Malev",
@@ -35,7 +59,7 @@
         "revision": "93cf691084faad9c25207fbdcfb6d9c993848892",
         "sha256": "595a4463f8a56cec8ba9d871906d94ed75aa671e25e99711418d4de4e69773e0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4eb0fb07cb4ea8e3133251ea20ed795e77442133c7524fc90c16ece4a1a60d46"
     }
   }
